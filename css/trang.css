@@ -1,0 +1,23 @@
+/* Trang chọn bo: nền xám lạnh sáng, thẻ trắng nổi, xanh bo mạch làm màu nhấn */
+:root { --nen: #e6ecE9; --the: #fff; --chu: #17211d; --mo: #4a5a53; --vien: #cdd7d2; --nhan: #0f6b4f;
+  --bong: 0 1px 1px rgba(24,48,38,.10), 0 5px 12px rgba(24,48,38,.10); --cao: 0 2px 2px rgba(24,48,38,.10), 0 14px 26px rgba(24,48,38,.18); color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(#f3f6f4, var(--nen) 420px) no-repeat var(--nen); color: var(--chu); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header, nav, main { max-width: 1240px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; }
+.ten { display: flex; align-items: center; gap: 14px; } h1 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; } .ten p { margin: 2px 0 0; color: var(--mo); }
+#tim { flex: 0 1 360px; min-width: 0; min-height: 46px; padding: 0 16px; border: 1px solid var(--vien); border-radius: 12px; background: var(--the); color: inherit; font: inherit; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
+nav button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--the); color: var(--chu); font: inherit; font-size: 14px; font-weight: 550; cursor: pointer; box-shadow: var(--bong); }
+nav button[aria-pressed="true"] { background: var(--nhan); color: #fff; }
+main { padding-bottom: 72px; } h2 { margin: 36px 0 14px; font-size: 20px; letter-spacing: -.01em; }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.bo { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: var(--the); color: inherit; text-decoration: none; box-shadow: var(--bong); transition: transform .22s cubic-bezier(.2,.8,.25,1), box-shadow .22s; }
+.hinh { display: block; padding: 12px 12px 0; } .hinh img { display: block; width: 100%; height: 158px; object-fit: contain; }
+.chu { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 12px 16px 16px; } .chu b { color: var(--nhan); } .chu span { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; }
+.chu i { font-style: normal; font-size: 13px; font-weight: 600; padding: 1px 9px; border-radius: 8px; background: #fbeeb9; color: #5c4700; align-self: center; }
+.trong { margin-top: 40px; color: var(--mo); }
+:focus-visible { outline: 3px solid #16805f; outline-offset: 2px; }
+@media (hover: hover) { .bo:hover { transform: translateY(-4px); box-shadow: var(--cao); } nav button:not([aria-pressed="true"]):hover { color: var(--nhan); box-shadow: var(--cao); } }
+@media (max-width: 700px) { header { flex-direction: column; align-items: stretch; padding-top: 20px; gap: 16px; } #tim { flex: none; } header, nav, main { padding-left: 16px; padding-right: 16px; } nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; } nav button { flex: none; } h2 { margin-top: 22px; } }
+@media (prefers-reduced-motion: reduce) { .bo { transition: none; } }

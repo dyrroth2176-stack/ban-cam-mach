@@ -1,0 +1,18 @@
+/* Phần riêng của web cắm mạch: thanh trên, màu dây, màn nhỏ */
+body { display: flex; flex-direction: column; }
+.cuon { flex: 1; min-height: 0; overflow: auto; }
+.bd-dau { flex: none; z-index: 30; height: auto; min-height: 50px; padding: 6px 14px; gap: 8px; }
+.bd-dau button, .bd-dau select { min-height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13px; }
+.bd-dau button:disabled { opacity: .45; cursor: default; }
+.bd-dau h1 { flex: 0 1 auto; min-width: 0; font-size: 16px; }
+.bd-ve { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px 0 8px; font-size: 14px; font-weight: 600; color: var(--nhan); white-space: nowrap; }
+.bd-so { margin-right: auto; color: var(--mo); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bd-mau { display: flex; gap: 5px; align-items: center; }
+.bd-dau .bd-mau button[style] { width: 26px; min-height: 26px; height: 26px; padding: 0; border: 3px solid var(--mat); border-radius: 50%; background: var(--m); box-shadow: 0 0 0 1px var(--vien); }
+.bd-dau .bd-mau button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--nhan); }
+:focus-visible { outline: 3px solid #16805f; outline-offset: 2px; }
+.khop { width: 100%; height: 100%; overflow: hidden; }
+.ban { height: 100%; }
+.jack, .bo svg [data-chot], .bo svg [data-diem] { touch-action: none; }
+@media (max-width: 1240px) { .bd-dau #bd-tm { display: none; } }
+@media (max-width: 1000px) { .bd-dau { overflow-x: auto; scrollbar-width: none; } .bd-dau > * { flex: none; } .bd-dau h1 { max-width: 46vw; } }
